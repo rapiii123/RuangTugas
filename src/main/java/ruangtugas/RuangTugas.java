@@ -335,6 +335,21 @@ public class RuangTugas extends JFrame {
         daftarContent.add(emptyState, "empty");
         daftarCard.add(daftarContent, BorderLayout.CENTER);
 
+        JButton tombolUbahStatus = tombolSekunder("Ubah status");
+        tombolUbahStatus.addActionListener(e -> {
+            Tugas terpilih = taskList.getSelectedValue();
+
+            if (terpilih == null) {
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Pilih tugas yang ingin diubah statusnya."
+                );
+                return;
+            }
+
+            ubahStatusTugas(terpilih);
+        });
+
         JButton tombolHapus = tombolSekunder("Hapus tugas");
 
         tombolHapus.addActionListener(e -> {
@@ -361,9 +376,10 @@ public class RuangTugas extends JFrame {
         });
 
         JPanel actions = new JPanel(
-            new FlowLayout(FlowLayout.RIGHT, 0, 0)
+            new FlowLayout(FlowLayout.RIGHT, 10, 0)
         );
         actions.setOpaque(false);
+        actions.add(tombolUbahStatus);
         actions.add(tombolHapus);
 
         panel.add(daftarCard, BorderLayout.CENTER);
@@ -866,6 +882,56 @@ public class RuangTugas extends JFrame {
             JOptionPane.showMessageDialog(
                 this,
                 "Gagal menghapus tugas:\n"
+                + ex.getMessage()
+            );
+            ex.printStackTrace();
+        }
+    }
+
+    // Mengubah status tugas melalui TugasService.
+    private void ubahStatusTugas(Tugas tugas) {
+        JComboBox<String> pilihanStatus = new JComboBox<String>(
+            new String[] {
+                "Belum Dikerjakan",
+                "Sedang Dikerjakan",
+                "Selesai"
+            }
+        );
+        pilihanStatus.setSelectedItem(tugas.getStatus());
+        gayaCombo(pilihanStatus);
+
+        int pilihan = JOptionPane.showConfirmDialog(
+            this,
+            pilihanStatus,
+            "Ubah Status Tugas",
+            JOptionPane.OK_CANCEL_OPTION,
+            JOptionPane.QUESTION_MESSAGE
+        );
+
+        if (pilihan != JOptionPane.OK_OPTION) {
+            return;
+        }
+
+        String status = (String) pilihanStatus.getSelectedItem();
+        if (status == null) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Pilih status tugas terlebih dahulu."
+            );
+            return;
+        }
+
+        try {
+            tugasService.ubahStatusTugas(tugas.getId(), status);
+            JOptionPane.showMessageDialog(
+                this,
+                "Status tugas berhasil diperbarui."
+            );
+            muatTugas();
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Gagal mengubah status tugas:\n"
                 + ex.getMessage()
             );
             ex.printStackTrace();

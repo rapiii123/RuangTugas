@@ -7,7 +7,7 @@ The application is developed using Java with a modernized user interface to prov
 ## ✨ Features
 
 - **Dashboard** — Provides an overview and navigation to application features.
-- **Task Management** — Add, view, and delete academic assignments.
+- **Task Management** — Add, view, delete, and edit assignment statuses.
 - **Deadline Management** — Select assignment deadlines using date, month, and year dropdowns.
 - **Task Status** — Organize assignments based on their progress:
   - Belum Dikerjakan
