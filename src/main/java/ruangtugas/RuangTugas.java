@@ -10,6 +10,12 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.List;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
+import javax.swing.JFileChooser;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import ruangtugas.config.SpringConfig;
@@ -46,10 +52,12 @@ public class RuangTugas extends JFrame {
 
     // Service dikelola oleh Spring.
     private final TugasService tugasService;
+    private final JasperReportService jasperReportService;
 
     // Constructor menggunakan dependency injection dari Spring.
-    public RuangTugas(TugasService tugasService) {
+    public RuangTugas(TugasService tugasService, JasperReportService jasperReportService) {
         this.tugasService = tugasService;
+        this.jasperReportService = jasperReportService;
 
         setTitle("RuangTugas - Manajemen Tugas Mahasiswa");
         setSize(1120, 740);
@@ -375,10 +383,14 @@ public class RuangTugas extends JFrame {
             }
         });
 
+        JButton tombolCetakLaporan = tombolSekunder("Cetak Laporan");
+        tombolCetakLaporan.addActionListener(e -> cetakLaporanTugas());
+
         JPanel actions = new JPanel(
             new FlowLayout(FlowLayout.RIGHT, 10, 0)
         );
         actions.setOpaque(false);
+        actions.add(tombolCetakLaporan);
         actions.add(tombolUbahStatus);
         actions.add(tombolHapus);
 
@@ -1117,6 +1129,58 @@ public class RuangTugas extends JFrame {
         return feature;
     }
 
+    // Membuat laporan daftar tugas dalam format PDF menggunakan JasperReports.
+    private void cetakLaporanTugas() {
+        JFileChooser fileChooser = new JFileChooser();
+        fileChooser.setDialogTitle("Simpan Laporan Tugas");
+        fileChooser.setSelectedFile(new File("Laporan_Tugas_RuangTugas.pdf"));
+        fileChooser.setFileFilter(
+            new FileNameExtensionFilter("PDF Files (*.pdf)", "pdf")
+        );
+
+        int pilihan = fileChooser.showSaveDialog(this);
+        if (pilihan != JFileChooser.APPROVE_OPTION) {
+            return;
+        }
+
+        File file = fileChooser.getSelectedFile();
+        if (!file.getName().toLowerCase().endsWith(".pdf")) {
+            file = new File(file.getAbsolutePath() + ".pdf");
+        }
+
+        if (file.exists()) {
+            int konfirmasi = JOptionPane.showConfirmDialog(
+                this,
+                "File sudah ada. Apakah ingin menggantinya?",
+                "Konfirmasi Simpan",
+                JOptionPane.YES_NO_OPTION
+            );
+            if (konfirmasi != JOptionPane.YES_OPTION) {
+                return;
+            }
+        }
+
+        try (FileOutputStream output = new FileOutputStream(file)) {
+            byte[] laporan = jasperReportService.generateLaporanTugas();
+            output.write(laporan);
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Laporan berhasil dibuat!\nLokasi: " + file.getAbsolutePath(),
+                "Cetak Laporan",
+                JOptionPane.INFORMATION_MESSAGE
+            );
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Gagal membuat laporan:\n" + ex.getMessage(),
+                "Kesalahan",
+                JOptionPane.ERROR_MESSAGE
+            );
+            ex.printStackTrace();
+        }
+    }
+
     // Titik awal program: inisialisasi dependency melalui Spring.
     public static void main(String[] args) {
         AnnotationConfigApplicationContext context = null;
@@ -1130,15 +1194,17 @@ public class RuangTugas extends JFrame {
             final AnnotationConfigApplicationContext springContext =
                 context;
 
-            // Mengambil TugasService dari Spring Container.
+            // Mengambil service dari Spring Container.
             final TugasService tugasService =
                 springContext.getBean(TugasService.class);
+            final JasperReportService jasperReportService =
+                springContext.getBean(JasperReportService.class);
 
             SwingUtilities.invokeLater(() -> {
                 try {
-                    // Dependency TugasService diberikan melalui constructor.
+                    // Dependency service diberikan melalui constructor.
                     RuangTugas aplikasi =
-                        new RuangTugas(tugasService);
+                        new RuangTugas(tugasService, jasperReportService);
 
                     aplikasi.setVisible(true);
 

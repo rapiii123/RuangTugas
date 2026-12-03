@@ -2,6 +2,7 @@ ruangtugas\config\SpringConfig.class
 ruangtugas\RuangTugas$2.class
 ruangtugas\RuangTugas.class
 ruangtugas\HibernateUtil.class
+ruangtugas\JasperReportService.class
 ruangtugas\Tugas.class
 ruangtugas\RuangTugas$TugasRenderer.class
 ruangtugas\Koneksi.class

@@ -1,0 +1,214 @@
+<jasperReport
+    xmlns="http://jasperreports.sourceforge.net/jasperreports"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+    http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+    name="laporan_tugas"
+    pageWidth="595"
+    pageHeight="842"
+    columnWidth="545"
+    leftMargin="25"
+    rightMargin="25"
+    topMargin="25"
+    bottomMargin="25">
+
+    <!-- Parameter laporan -->
+    <parameter name="judulLaporan" class="java.lang.String"/>
+    <parameter name="totalTugas" class="java.lang.Integer"/>
+
+    <!-- Field data dari Entity Tugas -->
+    <field name="id" class="java.lang.Integer"/>
+    <field name="namaTugas" class="java.lang.String"/>
+    <field name="mataKuliah" class="java.lang.String"/>
+    <field name="deadline" class="java.time.LocalDate"/>
+    <field name="status" class="java.lang.String"/>
+
+    <!-- Judul laporan -->
+    <title>
+        <band height="75">
+            <staticText>
+                <reportElement x="0" y="5" width="545" height="30"/>
+                <textElement textAlignment="Center">
+                    <font fontName="SansSerif" size="18" isBold="true"/>
+                </textElement>
+                <text><![CDATA[RUANGTUGAS]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="0" y="38" width="545" height="22"/>
+                <textElement textAlignment="Center">
+                    <font fontName="SansSerif" size="12" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{judulLaporan}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <!-- Header kolom tabel -->
+    <columnHeader>
+        <band height="28">
+
+            <staticText>
+                <reportElement x="0" y="0" width="35" height="28"
+                               mode="Opaque" backcolor="#DCE8F7"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font isBold="true" size="9"/>
+                </textElement>
+                <text><![CDATA[ID]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="35" y="0" width="165" height="28"
+                               mode="Opaque" backcolor="#DCE8F7"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font isBold="true" size="9"/>
+                </textElement>
+                <text><![CDATA[NAMA TUGAS]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="200" y="0" width="110" height="28"
+                               mode="Opaque" backcolor="#DCE8F7"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font isBold="true" size="9"/>
+                </textElement>
+                <text><![CDATA[MATA KULIAH]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="310" y="0" width="105" height="28"
+                               mode="Opaque" backcolor="#DCE8F7"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font isBold="true" size="9"/>
+                </textElement>
+                <text><![CDATA[DEADLINE]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="415" y="0" width="130" height="28"
+                               mode="Opaque" backcolor="#DCE8F7"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font isBold="true" size="9"/>
+                </textElement>
+                <text><![CDATA[STATUS]]></text>
+            </staticText>
+
+        </band>
+    </columnHeader>
+
+    <!-- Isi data tugas -->
+    <detail>
+        <band height="25">
+
+            <textField>
+                <reportElement x="0" y="0" width="35" height="25"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+            </textField>
+
+            <textField isStretchWithOverflow="true">
+                <reportElement x="35" y="0" width="165" height="25"/>
+                <box leftPadding="5" rightPadding="5">
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{namaTugas}]]></textFieldExpression>
+            </textField>
+
+            <textField isStretchWithOverflow="true">
+                <reportElement x="200" y="0" width="110" height="25"/>
+                <box leftPadding="5" rightPadding="5">
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{mataKuliah}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="310" y="0" width="105" height="25"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[
+                    $F{deadline} == null
+                    ? ""
+                    : $F{deadline}.toString()
+                ]]></textFieldExpression>
+            </textField>
+
+            <textField isStretchWithOverflow="true">
+                <reportElement x="415" y="0" width="130" height="25"/>
+                <box leftPadding="5" rightPadding="5">
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{status}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </detail>
+
+    <!-- Nomor halaman -->
+<pageFooter>
+    <band height="25">
+        <textField>
+            <reportElement x="0" y="5" width="545" height="15"/>
+            <textElement textAlignment="Right">
+                <font size="8"/>
+            </textElement>
+            <textFieldExpression><![CDATA[
+                "Halaman " + $V{PAGE_NUMBER}
+            ]]></textFieldExpression>
+        </textField>
+    </band>
+</pageFooter>
+
+<!-- Ringkasan jumlah tugas -->
+<summary>
+    <band height="45">
+        <line>
+            <reportElement x="0" y="8" width="545" height="1"/>
+        </line>
+
+        <textField>
+            <reportElement x="345" y="15" width="200" height="22"/>
+            <textElement textAlignment="Right" verticalAlignment="Middle">
+                <font size="10" isBold="true"/>
+            </textElement>
+            <textFieldExpression><![CDATA[
+                "Total Tugas: " + $P{totalTugas}
+            ]]></textFieldExpression>
+        </textField>
+    </band>
+</summary>
+
+</jasperReport>
