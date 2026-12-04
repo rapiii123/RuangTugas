@@ -1,0 +1,8 @@
+# Contoh konfigurasi lokal (opsional).
+# Salin file ini menjadi config/database.properties jika ingin menimpa pengaturan default.
+db.host=localhost
+db.port=3306
+db.name=ruangtugas
+db.username=root
+db.password=
+db.params=useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Jakarta

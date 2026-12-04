@@ -1,4 +1,5 @@
 package ruangtugas.config;
+
 import org.hibernate.SessionFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -14,5 +15,4 @@ public class SpringConfig {
     public SessionFactory sessionFactory() {
         return HibernateUtil.getSessionFactory();
     }
-
 }
